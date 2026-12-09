@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Modelo de Landing Page para Lojas — Pronto ou Personalizado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Expanded:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f4f6f3;
+        --surface: #ffffff;
+        --surface-2: #eef1ec;
+        --ink: #14201a;
+        --ink-soft: #4a5a51;
+        --line: #d8ded6;
+        --brand: #0e7a4f;
+        --brand-strong: #0a5c3c;
+        --brand-soft: #e2f2e9;
+        --amber: #e8a020;
+        --amber-soft: #fdf3dd;
+        --wa: #1faa55;
+        --wa-strong: #15803d;
+        --shadow: 0 18px 40px rgba(20, 32, 26, .10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d130f;
+          --surface: #151d17;
+          --surface-2: #1b251e;
+          --ink: #eef4ef;
+          --ink-soft: #a7b8ac;
+          --line: #2a382e;
+          --brand: #2fbf7f;
+          --brand-strong: #4fd695;
+          --brand-soft: #173527;
+          --amber: #f0b23e;
+          --amber-soft: #33270e;
+          --wa: #25c05e;
+          --wa-strong: #3ad06f;
+          --shadow: 0 18px 40px rgba(0, 0, 0, .45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Archivo", system-ui, sans-serif; letter-spacing: -.01em; margin: 0; }
+      p { margin: 0; }
+      a { color: inherit; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 56px 0 40px; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--brand-soft); color: var(--brand-strong);
+        font-weight: 700; font-size: .82rem; padding: 7px 14px; border-radius: 999px;
+        margin-bottom: 20px;
+      }
+      .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+      .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 900; line-height: 1.08; }
+      .hero h1 .hl { color: var(--brand); }
+      .hero .lead { margin-top: 18px; font-size: 1.13rem; color: var(--ink-soft); max-width: 34rem; }
+      .hero-points { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+      .hero-points li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+      .hero-points svg { flex: none; margin-top: 3px; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        font-weight: 800; font-size: 1rem; text-decoration: none;
+        padding: 14px 22px; border-radius: 12px; min-height: 52px;
+        transition: transform .15s ease, background .15s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-brand { background: var(--brand); color: #fff; }
+      .btn-brand:hover { background: var(--brand-strong); }
+      @media (prefers-color-scheme: dark) { .btn-brand { color: #08130d; } .btn-brand:hover { color: #08130d; } }
+      .btn-ghost { background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); }
+      .btn-ghost:hover { border-color: var(--brand); }
+      .hero-note { margin-top: 14px; font-size: .9rem; color: var(--ink-soft); }
+
+      /* ---------- Preview mockup ---------- */
+      .preview-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .browser-bar {
+        display: flex; align-items: center; gap: 8px;
+        padding: 11px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line);
+      }
+      .dot { width: 11px; height: 11px; border-radius: 50%; }
+      .dot.r { background: #e5635c; } .dot.y { background: #eec04a; } .dot.g { background: #57b26a; }
+      .urlbar {
+        margin-left: 8px; flex: 1; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 8px; font-size: .78rem; color: var(--ink-soft); padding: 5px 12px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .preview-toggle { display: flex; gap: 6px; margin-left: 6px; }
+      .preview-toggle button {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+        border-radius: 8px; padding: 6px 10px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer;
+        min-height: 36px;
+      }
+      .preview-toggle button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+      @media (prefers-color-scheme: dark) { .preview-toggle button[aria-pressed="true"] { color: #08130d; } }
+
+      .mock-stage { padding: 22px; display: flex; justify-content: center; background:
+        repeating-linear-gradient(0deg, transparent, transparent 23px, color-mix(in srgb, var(--line) 45%, transparent) 24px),
+        repeating-linear-gradient(90deg, transparent, transparent 23px, color-mix(in srgb, var(--line) 45%, transparent) 24px),
+        var(--surface); }
+      .mock {
+        width: 100%; max-width: 520px; border: 1.5px dashed var(--line); border-radius: 12px;
+        background: var(--surface); overflow: hidden; transition: max-width .3s ease;
+      }
+      .mock.phone { max-width: 250px; }
+      .mock-top {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 12px 16px; border-bottom: 1px solid var(--line);
+      }
+      .mock-logo { font-weight: 900; font-size: .92rem; letter-spacing: .02em; }
+      .mock-logo span { color: var(--brand); }
+      .mock-nav { display: flex; gap: 12px; font-size: .72rem; color: var(--ink-soft); font-weight: 600; }
+      .mock.phone .mock-nav { display: none; }
+      .mock-hero { padding: 26px 18px 20px; text-align: center; background: var(--brand-soft); }
+      .mock-hero .mh-kicker { font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-strong); }
+      .mock-hero h4 { margin: 8px 0 6px; font-size: 1.25rem; font-weight: 900; line-height: 1.2; }
+      .mock-hero p { font-size: .8rem; color: var(--ink-soft); }
+      .mock-hero .mh-btn {
+        display: inline-block; margin-top: 14px; background: var(--brand); color: #fff;
+        font-size: .8rem; font-weight: 800; padding: 9px 18px; border-radius: 9px;
+      }
+      @media (prefers-color-scheme: dark) { .mock-hero .mh-btn { color: #08130d; } }
+      .mock-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px; }
+      .mock.phone .mock-products { grid-template-columns: 1fr 1fr; }
+      .mock-prod { border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+      .mock-prod .thumb { height: 44px; border-radius: 7px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+      .mock-prod .pname { font-size: .72rem; font-weight: 700; margin-top: 8px; }
+      .mock-prod .pprice { font-size: .72rem; color: var(--brand-strong); font-weight: 800; }
+      .mock-strip {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin: 0 16px 16px; padding: 12px 14px; border-radius: 10px;
+        background: var(--amber-soft); font-size: .78rem; font-weight: 700;
+      }
+      .mock-strip .wa-dot { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--wa); display: flex; align-items: center; justify-content: center; }
+      .preview-caption { padding: 14px 18px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--ink-soft); background: var(--surface); }
+      .preview-caption strong { color: var(--ink); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 46px 0; }
+      .sec-head { max-width: 40rem; margin-bottom: 28px; }
+      .sec-head h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 900; line-height: 1.15; }
+      .sec-head p { margin-top: 10px; color: var(--ink-soft); font-size: 1.02rem; }
+
+      .included { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .inc-item {
+        display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 18px;
+      }
+      .inc-icon {
+        flex: none; width: 42px; height: 42px; border-radius: 11px;
+        background: var(--brand-soft); color: var(--brand-strong);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .inc-item h3 { font-size: 1rem; font-weight: 800; }
+      .inc-item p { margin-top: 4px; font-size: .92rem; color: var(--ink-soft); }
+
+      /* ---------- Pricing ---------- */
+      .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+      .price-card {
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
+        padding: 28px; display: flex; flex-direction: column; position: relative;
+      }
+      .price-card.featured { border-color: var(--amber); box-shadow: var(--shadow); }
+      .tag {
+        position: absolute; top: -13px; left: 24px;
+        background: var(--amber); color: #241a02; font-size: .75rem; font-weight: 900;
+        padding: 5px 12px; border-radius: 999px; letter-spacing: .03em;
+      }
+      .price-card h3 { font-size: 1.25rem; font-weight: 900; }
+      .price-card .desc { margin-top: 8px; color: var(--ink-soft); font-size: .97rem; }
+      .price { margin: 20px 0 4px; display: flex; align-items: baseline; gap: 8px; }
+      .price .amount { font-size: 2.6rem; font-weight: 900; line-height: 1; }
+      .price .once { color: var(--ink-soft); font-weight: 600; font-size: .9rem; }
+      .price-card ul { list-style: none; margin: 18px 0 24px; padding: 0; display: grid; gap: 10px; }
+      .price-card ul li { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; }
+      .price-card ul li svg { flex: none; margin-top: 3px; }
+      .price-card .btn { margin-top: auto; width: 100%; }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-wa:hover { background: var(--wa-strong); }
+      @media (prefers-color-scheme: dark) { .btn-wa { color: #06130a; } .btn-wa:hover { color: #06130a; } }
+
+      /* ---------- Steps ---------- */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+      .step .num {
+        width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--bg);
+        display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: .95rem; margin-bottom: 12px;
+      }
+      .step h3 { font-size: 1rem; font-weight: 800; }
+      .step p { margin-top: 5px; font-size: .92rem; color: var(--ink-soft); }
+
+      /* ---------- FAQ ---------- */
+      .faq { display: grid; gap: 10px; max-width: 46rem; }
+      details {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px;
+      }
+      summary { font-weight: 700; cursor: pointer; padding: 12px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; font-size: 1.3rem; font-weight: 800; color: var(--brand); }
+      details[open ] summary::after { content: "–"; }
+      details p { padding: 0 0 16px; color: var(--ink-soft); font-size: .95rem; }
+
+      /* ---------- Final CTA ---------- */
+      .final {
+        background: var(--ink); color: var(--bg); border-radius: var(--radius);
+        padding: 40px 32px; text-align: center; margin-bottom: 56px;
+      }
+      .final h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 900; }
+      .final p { margin: 12px auto 24px; max-width: 32rem; opacity: .85; }
+      .final .hero-ctas { justify-content: center; margin-top: 0; }
+      .final .btn-ghost { background: transparent; border-color: color-mix(in srgb, var(--bg) 40%, transparent); color: var(--bg); }
+      .final .btn-ghost:hover { border-color: var(--bg); }
+
+      footer { padding: 0 0 40px; text-align: center; color: var(--ink-soft); font-size: .88rem; }
+
+      @media (max-width: 820px) {
+        .hero { padding-top: 36px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+        .included, .pricing, .steps { grid-template-columns: 1fr; }
+        .price-card.featured { margin-top: 12px; }
+        .hero-ctas .btn { flex: 1 1 100%; }
+        .final .hero-ctas .btn { flex: 1 1 100%; }
+        section { padding: 34px 0; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">Modelo pronto para lojas e pequenos negócios</span>
+          <h1>Sua loja com uma página de vendas profissional, <span class="hl">sem começar do zero</span></h1>
+          <p class="lead">Um modelo de landing page completo e responsivo, feito para apresentar seus produtos e transformar visitas em pedidos pelo WhatsApp. Você escolhe: baixar o modelo pronto e usar na hora, ou receber a página com o nome e a marca da sua empresa.</p>
+          <ul class="hero-points">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Funciona no celular e no computador
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Botão de pedidos direto para o seu WhatsApp
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Textos e produtos fáceis de trocar, sem programar
+            </li>
+          </ul>
+          <div class="hero-ctas">
+            <a class="btn btn-brand" href="#opcoes">Quero o modelo pronto — R$ 500</a>
+            <a class="btn btn-ghost" href="#opcoes">Quero com a minha marca — R$ 650</a>
+          </div>
+          <p class="hero-note">Pagamento único. Sem mensalidade do modelo — a página é sua.</p>
+        </div>
+
+        <!-- ================= PREVIEW ================= -->
+        <div class="preview-card" aria-label="Prévia do modelo de landing page">
+          <div class="browser-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="urlbar">sualoja.com.br</span>
+            <div class="preview-toggle" role="group" aria-label="Alternar prévia entre computador e celular">
+              <button type="button" id="btnDesktop" aria-pressed="true">Computador</button>
+              <button type="button" id="btnPhone" aria-pressed="false">Celular</button>
+            </div>
+          </div>
+          <div class="mock-stage">
+            <div class="mock" id="mockPreview">
+              <div class="mock-top">
+                <div class="mock-logo">SUA LOJA<span>.</span></div>
+                <nav class="mock-nav"><span>Início</span><span>Produtos</span><span>Sobre</span><span>Contato</span></nav>
+              </div>
+              <div class="mock-hero">
+                <div class="mh-kicker">Bem-vindo à nossa loja</div>
+                <h4>Produtos feitos para você, com entrega rápida</h4>
+                <p>Conheça nosso catálogo e faça seu pedido em poucos cliques.</p>
+                <span class="mh-btn">Ver produtos</span>
+              </div>
+              <div class="mock-products">
+                <div class="mock-prod"><div class="thumb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></div><div class="pname">Produto 1</div><div class="pprice">R$ 49,90</div></div>
+                <div class="mock-prod"><div class="thumb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8s-4.5.3-5.8-1.2C4.9 5.3 6.4 3.5 8 3.8 10 4.2 12 8 12 8zm0 0s4.5.3 5.8-1.2c1.3-1.5-.2-3.3-1.8-3C14 4.2 12 8 12 8z"/></svg></div><div class="pname">Produto 2</div><div class="pprice">R$ 79,90</div></div>
+                <div class="mock-prod"><div class="thumb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg></div><div class="pname">Produto 3</div><div class="pprice">R$ 99,90</div></div>
+              </div>
+              <div class="mock-strip">
+                <span>Peça agora pelo WhatsApp e tire suas dúvidas</span>
+                <span class="wa-dot">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+          <p class="preview-caption"><strong>Prévia ilustrativa do modelo.</strong> Os textos, produtos e preços são exemplos — no modelo pronto você troca pelo conteúdo da sua loja; na versão personalizada, nós fazemos isso por você, já com o nome e a marca da sua empresa.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= INCLUDED ================= -->
+    <section id="incluido">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>O que está incluído no modelo</h2>
+          <p>Tudo o que uma loja precisa para vender online, em um único arquivo de página, pronto para publicar.</p>
+        </div>
+        <div class="included">
+          <div class="inc-item">
+            <div class="inc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg>
+            </div>
+            <div>
+              <h3>Página completa em HTML</h3>
+              <p>Capa com chamada principal, vitrine de produtos, seção sobre a loja e área de contato — tudo em um arquivo só, leve e rápido.</p>
+            </div>
+          </div>
+          <div class="inc-item">
+            <div class="inc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            </div>
+            <div>
+              <h3>Responsiva de verdade</h3>
+              <p>O layout se adapta ao celular, tablet e computador. A maioria dos seus clientes vai chegar pelo celular — e a página está pronta para isso.</p>
+            </div>
+          </div>
+          <div class="inc-item">
+            <div class="inc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            </div>
+            <div>
+              <h3>Botão de WhatsApp integrado</h3>
+              <p>Botões de pedido que abrem a conversa no seu WhatsApp — o canal onde o cliente da loja já está acostumado a comprar.</p>
+            </div>
+          </div>
+          <div class="inc-item">
+            <div class="inc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <div>
+              <h3>Fácil de editar</h3>
+              <p>Textos, preços, produtos e telefone ficam em trechos sinalizados do arquivo. Você troca o conteúdo sem precisar saber programar.</p>
+            </div>
+          </div>
+          <div class="inc-item">
+            <div class="inc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+            </div>
+            <div>
+              <h3>Sem mensalidade e sem plataforma</h3>
+              <p>A página é um arquivo seu: pode ser publicada em qualquer hospedagem, sem depender de construtor de sites nem de mensalidade de plataforma.</p>
+            </div>
+          </div>
+          <div class="inc-item">
+            <div class="inc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <div>
+              <h3>Pronta para usar</h3>
+              <p>No modelo pronto, você recebe o arquivo e já pode publicar. Na versão personalizada, recebe tudo configurado com a sua marca, pronto para divulgar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section id="opcoes">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Escolha como quer receber</h2>
+          <p>O mesmo modelo, de dois jeitos: genérico e imediato, ou personalizado com a identidade da sua empresa.</p>
+        </div>
+        <div class="pricing">
+          <article class="price-card">
+            <h3>Modelo Pronto</h3>
+            <p class="desc">A página genérica, sem nome de empresa, para você baixar, preencher com os dados da sua loja e usar na hora.</p>
+            <div class="price"><span class="amount">R$ 500</span><span class="once">pagamento único</span></div>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Arquivo HTML completo do modelo</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Layout responsivo (celular e computador)</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Textos e produtos de exemplo para você substituir</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Botão de WhatsApp pronto para ligar ao seu número</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega imediata após a confirmação do pagamento</li>
+            </ul>
+            <a class="btn btn-brand" href="https://wa.me/5541987023043?text=Ol%C3%A1!%20Quero%20comprar%20o%20Modelo%20de%20Landing%20Page%20para%20Lojas%20(vers%C3%A3o%20pronta%2C%20R%24%20500).%20Como%20fa%C3%A7o%20para%20receber%3F" target="_blank" rel="noopener">Comprar o modelo pronto</a>
+          </article>
+
+          <article class="price-card featured">
+            <span class="tag">SOB ENCOMENDA</span>
+            <h3>Versão Personalizada</h3>
+            <p class="desc">O mesmo modelo, montado com o nome, a marca, as cores e os produtos da sua empresa. Você recebe pronto para divulgar.</p>
+            <div class="price"><span class="amount">R$ 650</span><span class="once">pagamento único</span></div>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tudo o que vem no Modelo Pronto</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Nome e logotipo da sua empresa aplicados</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cores ajustadas à identidade da sua marca</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Seus produtos, preços e textos já inseridos</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--brand)"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>WhatsApp e redes sociais da sua loja configurados</li>
+            </ul>
+            <a class="btn btn-wa" href="https://wa.me/5541987023043?text=Ol%C3%A1!%20Quero%20a%20vers%C3%A3o%20personalizada%20do%20Modelo%20de%20Landing%20Page%20para%20Lojas%20(R%24%20650)%2C%20com%20o%20nome%20e%20a%20marca%20da%20minha%20empresa.%20Pode%20me%20passar%20os%20detalhes%3F" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+              Pedir a personalizada no WhatsApp
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEPS ================= -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Como funciona</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Escolha a versão</h3>
+            <p>Modelo pronto para usar na hora, ou personalizado com a marca da sua empresa.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Fale com a gente no WhatsApp</h3>
+            <p>Confirmamos o pedido e o pagamento. Na versão personalizada, você envia nome, logo, cores e produtos da sua loja.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Receba e publique</h3>
+            <p>Você recebe o arquivo da página pronto para colocar no ar e divulgar para os seus clientes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Qual a diferença entre o modelo pronto e o personalizado?</summary>
+            <p>O modelo pronto (R$ 500) é a página genérica, sem nome de empresa: você recebe o arquivo com textos e produtos de exemplo e substitui pelo conteúdo da sua loja. O personalizado (R$ 650) é feito sob encomenda: nós aplicamos o nome, a marca, as cores e os produtos da sua empresa, e você recebe tudo pronto.</p>
+          </details>
+          <details>
+            <summary>Preciso saber programar para usar o modelo pronto?</summary>
+            <p>Não. Os trechos que você precisa trocar — textos, preços, produtos e o número do WhatsApp — estão sinalizados no arquivo, e a troca é feita como editar um texto comum.</p>
+          </details>
+          <details>
+            <summary>Como recebo a página depois de pagar?</summary>
+            <p>O pedido é feito pelo WhatsApp. Após a confirmação do pagamento, o arquivo do modelo pronto é enviado para você na hora. A versão personalizada é produzida sob encomenda e entregue pronta, já com os dados da sua empresa.</p>
+          </details>
+          <details>
+            <summary>A página tem mensalidade?</summary>
+            <p>Não. O pagamento é único e o arquivo é seu. Para deixar a página no ar, você só precisa de uma hospedagem — existem opções gratuitas e pagas, e podemos indicar o caminho na conversa.</p>
+          </details>
+          <details>
+            <summary>Posso comprar o pronto agora e personalizar depois?</summary>
+            <p>Pode. Fale com a gente no WhatsApp que combinamos a personalização da sua página quando você quiser.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <div class="wrap">
+      <div class="final">
+        <h2>Pronto para colocar sua loja no ar?</h2>
+        <p>Baixe o modelo e monte você mesmo, ou peça a versão com a sua marca e receba tudo pronto.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-brand" href="https://wa.me/5541987023043?text=Ol%C3%A1!%20Quero%20comprar%20o%20Modelo%20de%20Landing%20Page%20para%20Lojas%20(vers%C3%A3o%20pronta%2C%20R%24%20500).%20Como%20fa%C3%A7o%20para%20receber%3F" target="_blank" rel="noopener">Modelo pronto — R$ 500</a>
+          <a class="btn btn-ghost" href="https://wa.me/5541987023043?text=Ol%C3%A1!%20Quero%20a%20vers%C3%A3o%20personalizada%20do%20Modelo%20de%20Landing%20Page%20para%20Lojas%20(R%24%20650)%2C%20com%20o%20nome%20e%20a%20marca%20da%20minha%20empresa.%20Pode%20me%20passar%20os%20detalhes%3F" target="_blank" rel="noopener">Personalizada — R$ 650</a>
+        </div>
+      </div>
+      <footer>
+        <p>Modelo de Landing Page para Lojas · Atendimento pelo WhatsApp em horário comercial</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var mock = document.getElementById('mockPreview');
+        var btnDesktop = document.getElementById('btnDesktop');
+        var btnPhone = document.getElementById('btnPhone');
+        function setMode(phone) {
+          mock.classList.toggle('phone', phone);
+          btnDesktop.setAttribute('aria-pressed', String(!phone));
+          btnPhone.setAttribute('aria-pressed', String(phone));
+        }
+        btnDesktop.addEventListener('click', function () { setMode(false); });
+        btnPhone.addEventListener('click', function () { setMode(true); });
+      })();
+    </script>
+  </body>
+</html>
